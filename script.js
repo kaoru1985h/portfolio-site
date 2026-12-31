@@ -220,12 +220,11 @@ const galleryWorks = [
 ];
 
 const heroVideos = [
-  "assets/web/videos/hero-01.mp4",
+  "assets/web/videos/hero-09-mini-truck.mp4",
   "assets/web/videos/hero-08-skater.mp4",
   "assets/web/videos/hero-03.mp4",
-  "assets/web/videos/hero-09-mini-truck.mp4",
   "assets/web/videos/hero-05.mp4",
-  "assets/web/videos/hero-10-dog.mp4"
+  "assets/web/videos/hero-01.mp4"
 ];
 
 const workGroups = {
