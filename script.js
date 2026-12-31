@@ -49,6 +49,7 @@ const content = {
   }
 };
 
+// Works with "hidden: true" stay in the data but are not shown. Remove the line to bring one back.
 const featuredWorks = [
   {
     title: "Nicaragua Journey",
@@ -59,6 +60,7 @@ const featuredWorks = [
   },
   {
     title: "La Confluencia",
+    hidden: true,
     category: "AI Visuals",
     description: "A monochrome roots artwork bringing together Nicaragua, San Francisco's Mission District, and a classic Chevrolet.",
     descriptionJp: "ニカラグア、サンフランシスコのミッション地区、そしてクラシックシボレーをひとつに描いた、モノクロームのルーツアート。",
@@ -66,6 +68,7 @@ const featuredWorks = [
   },
   {
     title: "California Legacy",
+    hidden: true,
     category: "AI Visuals",
     description: "A client story told through Sacramento landmarks, California symbols, and a 1964 Chevrolet Impala.",
     descriptionJp: "サクラメントの名所、カリフォルニアの象徴、1964年式シボレー・インパラで描く、クライアント様の物語。",
@@ -87,6 +90,7 @@ const featuredWorks = [
   },
   {
     title: "Emenity",
+    hidden: true,
     category: "Logo & Graphics",
     description: "A special poster capturing memories of the owner's car and car shows.",
     descriptionJp: "愛車とカーショーの記憶を、ポスターという特別な一枚へ。",
@@ -97,6 +101,7 @@ const featuredWorks = [
 const galleryWorks = [
   {
     title: "Pacific Sparks",
+    hidden: true,
     category: "AI Visuals",
     image: "featured-01-lowrider-sunset"
   },
@@ -107,6 +112,7 @@ const galleryWorks = [
   },
   {
     title: "Whittier Dream",
+    hidden: true,
     category: "AI Visuals",
     image: "featured-03-whittier"
   },
@@ -117,16 +123,19 @@ const galleryWorks = [
   },
   {
     title: "Relentless Japan",
+    hidden: true,
     category: "Logo & Graphics",
     image: "gallery-01-relentless-japan"
   },
   {
     title: "Keep On Cruisin",
+    hidden: true,
     category: "Social Visuals",
     image: "gallery-02-keep-cruisin"
   },
   {
     title: "Street Study 01",
+    hidden: true,
     category: "AI Visuals",
     image: "gallery-03"
   },
@@ -137,41 +146,49 @@ const galleryWorks = [
   },
   {
     title: "Night Culture",
+    hidden: true,
     category: "AI Visuals",
     image: "gallery-07"
   },
   {
     title: "Pinup Blue",
+    hidden: true,
     category: "AI Visuals",
     image: "gallery-09-pinup-blue"
   },
   {
     title: "Sacramento Mark",
+    hidden: true,
     category: "Logo & Graphics",
     image: "gallery-10-sacramento"
   },
   {
     title: "Sky Is The Limit",
+    hidden: true,
     category: "Logo & Graphics",
     image: "gallery-14-sky-limit"
   },
   {
     title: "Mi Familia Sticker",
+    hidden: true,
     category: "Logo & Graphics",
     image: "gallery-15-mi-familia-sticker"
   },
   {
     title: "Kawasaki Paint Set",
+    hidden: true,
     category: "Paint Works",
     image: "analog-06-kawasaki"
   },
   {
     title: "Metalflake Skate Deck",
+    hidden: true,
     category: "Paint Works",
     image: "analog-07-skate-deck"
   },
   {
     title: "Green Panel Lettering",
+    hidden: true,
     category: "Paint Works",
     image: "analog-08-green-panel"
   },
@@ -182,11 +199,13 @@ const galleryWorks = [
   },
   {
     title: "Blue Fire Paint",
+    hidden: true,
     category: "Paint Works",
     image: "analog-10-blue-fire"
   },
   {
     title: "Impala Paint Work",
+    hidden: true,
     category: "Paint Works",
     image: "analog-11-impala-paint"
   },
@@ -204,15 +223,15 @@ const galleryWorks = [
 
 const heroVideos = [
   "assets/web/videos/hero-01.mp4",
-  "assets/web/videos/hero-03.mp4",
-  "assets/web/videos/hero-04.mp4",
-  "assets/web/videos/hero-05.mp4",
-  "assets/web/videos/hero-07.mp4"
+  "assets/web/videos/hero-08-skater.mp4",
+  "assets/web/videos/hero-07.mp4",
+  "assets/web/videos/hero-10-dog.mp4",
+  "assets/web/videos/hero-09-mini-truck.mp4"
 ];
 
 const workGroups = {
-  featured: featuredWorks,
-  gallery: galleryWorks
+  featured: featuredWorks.filter((work) => !work.hidden),
+  gallery: galleryWorks.filter((work) => !work.hidden)
 };
 
 // Originals stay in assets/works; the page serves the lighter copies in assets/web/works.
@@ -220,10 +239,7 @@ function getWorkImage(work, size) {
   return `assets/web/works/${work.image}-${size}.webp`;
 }
 
-const mobileFeaturedLimit = featuredWorks.length;
-const mobileQuery = window.matchMedia("(max-width: 620px)");
 let selectedLanguage = "en";
-let activeWorkGroups = { ...workGroups };
 
 function getWorkDescription(work) {
   return selectedLanguage === "jp" && work.descriptionJp
@@ -260,8 +276,6 @@ const workSections = [
 ];
 
 function renderWorkSections() {
-  activeWorkGroups = getActiveWorkGroups();
-
   workSections.forEach((section) => {
     const root = document.querySelector(section.selector);
 
@@ -269,21 +283,10 @@ function renderWorkSections() {
       return;
     }
 
-    root.innerHTML = activeWorkGroups[section.group]
+    root.innerHTML = workGroups[section.group]
       .map((work, index) => renderWorkCard(work, index, section))
       .join("");
   });
-}
-
-function getActiveWorkGroups() {
-  if (!mobileQuery.matches) {
-    return workGroups;
-  }
-
-  return {
-    featured: featuredWorks.slice(0, mobileFeaturedLimit),
-    gallery: featuredWorks.slice(mobileFeaturedLimit).concat(galleryWorks)
-  };
 }
 
 function renderWorkCard(work, index, section) {
@@ -309,7 +312,7 @@ function setupLightbox() {
     const closeTarget = event.target.closest("[data-lightbox-close]");
 
     if (trigger) {
-      const group = activeWorkGroups[trigger.dataset.lightboxGroup] || [];
+      const group = workGroups[trigger.dataset.lightboxGroup] || [];
       const work = group[Number(trigger.dataset.lightboxIndex)];
       openLightbox(work);
       return;
@@ -511,20 +514,8 @@ function setupLanguageSwitcher() {
   });
 }
 
-function setupResponsiveWorkSections() {
-  const rerender = () => renderWorkSections();
-
-  if (typeof mobileQuery.addEventListener === "function") {
-    mobileQuery.addEventListener("change", rerender);
-    return;
-  }
-
-  mobileQuery.addListener(rerender);
-}
-
 function init() {
   renderWorkSections();
-  setupResponsiveWorkSections();
   setupLightbox();
   setupHeroVideoLoop();
   setupMotionWorkPreview();
