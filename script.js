@@ -53,6 +53,7 @@ const content = {
 const featuredWorks = [
   {
     title: "Nicaragua Journey",
+    hidden: true,
     category: "AI Visuals",
     description: "A comic-style piece portraying the owner's roots through Nicaragua, San Francisco's Mission District, and a classic Chevrolet.",
     descriptionJp: "ニカラグア、サンフランシスコのミッション地区、そしてクラシックシボレー。オーナー様のルーツをコミック風に。",
@@ -60,7 +61,6 @@ const featuredWorks = [
   },
   {
     title: "La Confluencia",
-    hidden: true,
     category: "AI Visuals",
     description: "A monochrome roots artwork bringing together Nicaragua, San Francisco's Mission District, and a classic Chevrolet.",
     descriptionJp: "ニカラグア、サンフランシスコのミッション地区、そしてクラシックシボレーをひとつに描いた、モノクロームのルーツアート。",
@@ -68,7 +68,6 @@ const featuredWorks = [
   },
   {
     title: "California Legacy",
-    hidden: true,
     category: "AI Visuals",
     description: "A client story told through Sacramento landmarks, California symbols, and a 1964 Chevrolet Impala.",
     descriptionJp: "サクラメントの名所、カリフォルニアの象徴、1964年式シボレー・インパラで描く、クライアント様の物語。",
@@ -76,6 +75,7 @@ const featuredWorks = [
   },
   {
     title: "LODI 64",
+    hidden: true,
     category: "Logo & Graphics",
     description: "A panoramic artwork portraying the owner's story through his Impala, life, and identity.",
     descriptionJp: "オーナーのインパラ、人生、アイデンティティにまつわる物語を描いたパノラマ作品。",
@@ -83,6 +83,7 @@ const featuredWorks = [
   },
   {
     title: "Anderson Autoworks",
+    hidden: true,
     category: "AI Visuals",
     description: "A custom graphic featuring the client's shop concept, a 1957 Chevrolet, and a female character.",
     descriptionJp: "クライアント様のショップイメージと1957年のシボレー、女性のキャラクターを使って描いたカスタムグラフィック。",
@@ -90,7 +91,6 @@ const featuredWorks = [
   },
   {
     title: "Emenity",
-    hidden: true,
     category: "Logo & Graphics",
     description: "A special poster capturing memories of the owner's car and car shows.",
     descriptionJp: "愛車とカーショーの記憶を、ポスターという特別な一枚へ。",
@@ -112,18 +112,17 @@ const galleryWorks = [
   },
   {
     title: "Whittier Dream",
-    hidden: true,
     category: "AI Visuals",
     image: "featured-03-whittier"
   },
   {
     title: "Oldies But Goodies",
+    hidden: true,
     category: "AI Visuals",
     image: "featured-04-oldies"
   },
   {
     title: "Relentless Japan",
-    hidden: true,
     category: "Logo & Graphics",
     image: "gallery-01-relentless-japan"
   },
@@ -141,12 +140,12 @@ const galleryWorks = [
   },
   {
     title: "Poster Study",
+    hidden: true,
     category: "AI Visuals",
     image: "gallery-06"
   },
   {
     title: "Night Culture",
-    hidden: true,
     category: "AI Visuals",
     image: "gallery-07"
   },
@@ -188,7 +187,6 @@ const galleryWorks = [
   },
   {
     title: "Green Panel Lettering",
-    hidden: true,
     category: "Paint Works",
     image: "analog-08-green-panel"
   },
@@ -199,7 +197,6 @@ const galleryWorks = [
   },
   {
     title: "Blue Fire Paint",
-    hidden: true,
     category: "Paint Works",
     image: "analog-10-blue-fire"
   },
@@ -211,6 +208,7 @@ const galleryWorks = [
   },
   {
     title: "Painted Decks",
+    hidden: true,
     category: "Paint Works",
     image: "analog-12-painted-decks"
   },
@@ -224,9 +222,10 @@ const galleryWorks = [
 const heroVideos = [
   "assets/web/videos/hero-01.mp4",
   "assets/web/videos/hero-08-skater.mp4",
-  "assets/web/videos/hero-07.mp4",
-  "assets/web/videos/hero-10-dog.mp4",
-  "assets/web/videos/hero-09-mini-truck.mp4"
+  "assets/web/videos/hero-03.mp4",
+  "assets/web/videos/hero-09-mini-truck.mp4",
+  "assets/web/videos/hero-05.mp4",
+  "assets/web/videos/hero-10-dog.mp4"
 ];
 
 const workGroups = {
