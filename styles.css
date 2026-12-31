@@ -314,6 +314,27 @@ h3 {
   opacity: 0.76;
 }
 
+/* Safari draws its own play button when autoplay is refused. */
+.hero-loop::-webkit-media-controls-start-playback-button {
+  display: none;
+}
+
+.hero-loop.is-still {
+  animation: hero-still-zoom 7s ease-out forwards;
+}
+
+@keyframes hero-still-zoom {
+  to {
+    transform: scale(1.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-loop.is-still {
+    animation: none;
+  }
+}
+
 .hero-loop.is-active.is-diagonal-pan {
   animation: hero-diagonal-pan 11s ease-in-out forwards;
 }

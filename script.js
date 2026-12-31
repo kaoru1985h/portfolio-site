@@ -360,6 +360,7 @@ function setupHeroVideoLoop() {
   let queuedVideoIndex = 0;
   let failedInARow = 0;
   let queueTimer = 0;
+  let stillTimer = 0;
 
   players.forEach((player) => {
     player.muted = true;
@@ -371,7 +372,58 @@ function setupHeroVideoLoop() {
 
   setHeroVideo(players[0], heroVideos[0]);
   players[0].classList.add("is-active");
-  players[0].play().catch(() => {});
+  playHeroVideo(players[0]);
+
+  // Phones can refuse autoplay (Low Power Mode, for example). Until a tap or a
+  // return to the page unlocks it, the clips' stills take turns instead.
+  function playHeroVideo(player) {
+    clearTimeout(stillTimer);
+    player.play().catch((error) => {
+      if (error.name !== "NotAllowedError" || player !== players[activeIndex]) {
+        return;
+      }
+
+      player.classList.add("is-still");
+      queueClipAfterActive();
+      clearTimeout(stillTimer);
+      stillTimer = setTimeout(playNextHeroVideo, 5000);
+    });
+  }
+
+  function resumeHeroVideo() {
+    const active = players[activeIndex];
+
+    if (!document.hidden && active.paused && !active.ended) {
+      playHeroVideo(active);
+    }
+  }
+
+  // Safari unlocks each player separately, so a tap also starts the idle one
+  // for a moment.
+  function unlockHeroVideos() {
+    const active = players[activeIndex];
+    const idle = players[1 - activeIndex];
+
+    if (!active.classList.contains("is-still")) {
+      return;
+    }
+
+    resumeHeroVideo();
+
+    if (idle.getAttribute("src")) {
+      idle.play().then(() => {
+        if (idle !== players[activeIndex]) {
+          idle.pause();
+          idle.currentTime = 0;
+        }
+      }).catch(() => {});
+    }
+  }
+
+  document.addEventListener("click", unlockHeroVideos);
+  document.addEventListener("touchend", unlockHeroVideos, { passive: true });
+  document.addEventListener("visibilitychange", resumeHeroVideo);
+  window.addEventListener("pageshow", resumeHeroVideo);
 
   // Fetch the next clip only once the current one is playing and the previous
   // one has faded out (1.2s in CSS). Swapping its source any earlier flashes
@@ -382,6 +434,12 @@ function setupHeroVideoLoop() {
     }
 
     failedInARow = 0;
+    clearTimeout(stillTimer);
+    event.target.classList.remove("is-still");
+    queueClipAfterActive();
+  }
+
+  function queueClipAfterActive() {
     clearTimeout(queueTimer);
     queueTimer = setTimeout(() => {
       const idle = players[1 - activeIndex];
@@ -395,6 +453,7 @@ function setupHeroVideoLoop() {
 
   function playNextHeroVideo() {
     clearTimeout(queueTimer);
+    clearTimeout(stillTimer);
 
     const current = players[activeIndex];
     const next = players[1 - activeIndex];
@@ -406,7 +465,7 @@ function setupHeroVideoLoop() {
     }
 
     activeIndex = 1 - activeIndex;
-    next.play().catch(() => {});
+    playHeroVideo(next);
     next.classList.add("is-active");
     current.classList.remove("is-active");
   }
@@ -425,6 +484,8 @@ function setupHeroVideoLoop() {
   }
 
   function setHeroVideo(player, videoPath) {
+    player.classList.remove("is-still");
+    player.poster = videoPath.replace(".mp4", "-poster.webp");
     player.src = videoPath;
     updateHeroVideoMotion(player, videoPath);
   }
