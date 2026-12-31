@@ -359,6 +359,7 @@ function setupHeroVideoLoop() {
   let activeIndex = 0;
   let queuedVideoIndex = 0;
   let failedInARow = 0;
+  let queueTimer = 0;
 
   players.forEach((player) => {
     player.muted = true;
@@ -372,23 +373,29 @@ function setupHeroVideoLoop() {
   players[0].classList.add("is-active");
   players[0].play().catch(() => {});
 
-  // Fetch the next clip only once the current one is playing.
+  // Fetch the next clip only once the current one is playing and the previous
+  // one has faded out (1.2s in CSS). Swapping its source any earlier flashes
+  // the clip after next in the middle of the crossfade.
   function queueNextHeroVideo(event) {
     if (event.target !== players[activeIndex]) {
       return;
     }
 
     failedInARow = 0;
+    clearTimeout(queueTimer);
+    queueTimer = setTimeout(() => {
+      const idle = players[1 - activeIndex];
+      const nextVideo = heroVideos[(queuedVideoIndex + 1) % heroVideos.length];
 
-    const idle = players[1 - activeIndex];
-    const nextVideo = heroVideos[(queuedVideoIndex + 1) % heroVideos.length];
-
-    if (idle.getAttribute("src") !== nextVideo) {
-      setHeroVideo(idle, nextVideo);
-    }
+      if (idle.getAttribute("src") !== nextVideo) {
+        setHeroVideo(idle, nextVideo);
+      }
+    }, 1500);
   }
 
   function playNextHeroVideo() {
+    clearTimeout(queueTimer);
+
     const current = players[activeIndex];
     const next = players[1 - activeIndex];
 
