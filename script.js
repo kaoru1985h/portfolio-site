@@ -15,6 +15,7 @@ const content = {
     contactBody:
       "Tell me what you want to make. A rough idea is enough. DM me on Instagram for commissions, collaborations, or exhibition inquiries.",
     whatList: [
+      "AI Film & Shop Promo Videos",
       "Custom AI Artwork",
       "Logo & Sticker Graphics",
       "Social Media Visuals",
@@ -39,6 +40,7 @@ const content = {
     contactBody:
       "作りたいものがざっくりしていても大丈夫です。制作依頼、コラボ、展示のお話など、Instagram DMから気軽に相談してください。",
     whatList: [
+      "AI動画・お店のPR動画",
       "AIビジュアル制作",
       "ロゴ・ステッカーグラフィック",
       "SNSビジュアル",
@@ -91,6 +93,28 @@ const featuredWorks = [
     description: "A special poster capturing memories of the owner's car and car shows.",
     descriptionJp: "愛車とカーショーの記憶を、ポスターという特別な一枚へ。",
     image: "gallery-11-emenity"
+  }
+];
+
+// To add a clip: put <file>.mp4 and <file>-poster.webp in assets/web/videos, then add an entry here.
+const motionWorks = [
+  {
+    title: "Mini Truck Build",
+    file: "motion-mini-truck-build",
+    description: "From bare frame to finished truck, told as a 3D-scan build.",
+    descriptionJp: "骨組みから完成まで。3Dスキャン風に組み上がるミニトラック。"
+  },
+  {
+    title: "Sunset Session",
+    file: "motion-sunset-session",
+    description: "An animated short about a girl, her board, and the last light of the day.",
+    descriptionJp: "少女とスケートボード、一日の最後の光を描いたショートアニメ。"
+  },
+  {
+    title: "Night Delivery",
+    file: "motion-night-delivery",
+    description: "A classic wagon, a city at night, and a small dog on a job.",
+    descriptionJp: "夜の街、クラシックなワゴン、そして小さな犬の大仕事。"
   }
 ];
 
@@ -272,6 +296,49 @@ function renderWorkSections() {
     root.innerHTML = activeWorkGroups[section.group]
       .map((work, index) => renderWorkCard(work, index, section))
       .join("");
+  });
+}
+
+function renderMotionWorks() {
+  const root = document.querySelector("#motionGrid");
+
+  if (!root) {
+    return;
+  }
+
+  // Nothing but the poster loads until the visitor presses play.
+  root.innerHTML = motionWorks
+    .map(
+      (work, index) => `
+        <article class="work-card motion-card">
+          <video controls playsinline preload="none" poster="assets/web/videos/${work.file}-poster.webp" src="assets/web/videos/${work.file}.mp4" aria-label="${work.title}"></video>
+          <div class="work-body">
+            <span class="work-category" data-motion-label></span>
+            <h3>${work.title}</h3>
+            <p data-motion-index="${index}"></p>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+
+  const videos = Array.from(root.querySelectorAll("video"));
+
+  videos.forEach((video) => {
+    video.addEventListener("play", () => {
+      videos.filter((other) => other !== video).forEach((other) => other.pause());
+    });
+  });
+}
+
+// Only the text changes with the language, so a playing clip is not interrupted.
+function updateMotionDescriptions() {
+  document.querySelectorAll("[data-motion-label]").forEach((element) => {
+    element.textContent = selectedLanguage === "jp" ? "自主制作" : "Personal work";
+  });
+
+  document.querySelectorAll("[data-motion-index]").forEach((element) => {
+    element.textContent = getWorkDescription(motionWorks[Number(element.dataset.motionIndex)]);
   });
 }
 
@@ -487,6 +554,7 @@ function setLanguage(lang) {
   setListContent("#whatList", copy.whatList);
   setListContent("#howList", copy.howList);
   renderWorkSections();
+  updateMotionDescriptions();
 
   document.querySelectorAll(".lang-button").forEach((button) => {
     const isActive = button.dataset.lang === selectedLang;
@@ -528,6 +596,7 @@ function init() {
   setupLightbox();
   setupHeroVideoLoop();
   setupMotionWorkPreview();
+  renderMotionWorks();
   setupLanguageSwitcher();
   setLanguage("en");
 }

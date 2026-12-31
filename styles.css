@@ -457,6 +457,21 @@ h3 {
   padding-inline: 24px;
 }
 
+.motion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+  margin-top: 48px;
+}
+
+.motion-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ink);
+}
+
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1054,6 +1069,12 @@ h3 {
     width: 100%;
     min-height: 50px;
     font-size: 14px;
+  }
+
+  .motion-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 32px 14px 0;
   }
 
   .featured-grid {
