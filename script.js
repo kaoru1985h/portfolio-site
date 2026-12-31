@@ -131,11 +131,6 @@ const galleryWorks = [
     image: "assets/works/gallery-03.png"
   },
   {
-    title: "Street Study 02",
-    category: "AI Visuals",
-    image: "assets/works/gallery-04.png"
-  },
-  {
     title: "Poster Study",
     category: "AI Visuals",
     image: "assets/works/gallery-06.png"
