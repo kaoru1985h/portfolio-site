@@ -55,42 +55,42 @@ const featuredWorks = [
     category: "AI Visuals",
     description: "A comic-style piece portraying the owner's roots through Nicaragua, San Francisco's Mission District, and a classic Chevrolet.",
     descriptionJp: "ニカラグア、サンフランシスコのミッション地区、そしてクラシックシボレー。オーナー様のルーツをコミック風に。",
-    image: "assets/works/featured-07-nicaragua-journey.jpg"
+    image: "featured-07-nicaragua-journey"
   },
   {
     title: "La Confluencia",
     category: "AI Visuals",
     description: "A monochrome roots artwork bringing together Nicaragua, San Francisco's Mission District, and a classic Chevrolet.",
     descriptionJp: "ニカラグア、サンフランシスコのミッション地区、そしてクラシックシボレーをひとつに描いた、モノクロームのルーツアート。",
-    image: "assets/works/featured-08-la-confluencia.jpg"
+    image: "featured-08-la-confluencia"
   },
   {
     title: "California Legacy",
     category: "AI Visuals",
     description: "A client story told through Sacramento landmarks, California symbols, and a 1964 Chevrolet Impala.",
     descriptionJp: "サクラメントの名所、カリフォルニアの象徴、1964年式シボレー・インパラで描く、クライアント様の物語。",
-    image: "assets/works/featured-09-california-legacy.jpg"
+    image: "featured-09-california-legacy"
   },
   {
     title: "LODI 64",
     category: "Logo & Graphics",
     description: "A panoramic artwork portraying the owner's story through his Impala, life, and identity.",
     descriptionJp: "オーナーのインパラ、人生、アイデンティティにまつわる物語を描いたパノラマ作品。",
-    image: "assets/works/featured-05-relentless-cc.png"
+    image: "featured-05-relentless-cc"
   },
   {
     title: "Anderson Autoworks",
     category: "AI Visuals",
     description: "A custom graphic featuring the client's shop concept, a 1957 Chevrolet, and a female character.",
     descriptionJp: "クライアント様のショップイメージと1957年のシボレー、女性のキャラクターを使って描いたカスタムグラフィック。",
-    image: "assets/works/featured-06-anderson-autoworks.png"
+    image: "featured-06-anderson-autoworks"
   },
   {
     title: "Emenity",
     category: "Logo & Graphics",
     description: "A special poster capturing memories of the owner's car and car shows.",
     descriptionJp: "愛車とカーショーの記憶を、ポスターという特別な一枚へ。",
-    image: "assets/works/gallery-11-emenity.png"
+    image: "gallery-11-emenity"
   }
 ];
 
@@ -98,122 +98,127 @@ const galleryWorks = [
   {
     title: "Pacific Sparks",
     category: "AI Visuals",
-    image: "assets/works/featured-01-lowrider-sunset.jpg"
+    image: "featured-01-lowrider-sunset"
   },
   {
     title: "Komahebi",
     category: "Logo & Graphics",
-    image: "assets/works/featured-02-komahebi.png"
+    image: "featured-02-komahebi"
   },
   {
     title: "Whittier Dream",
     category: "AI Visuals",
-    image: "assets/works/featured-03-whittier.png"
+    image: "featured-03-whittier"
   },
   {
     title: "Oldies But Goodies",
     category: "AI Visuals",
-    image: "assets/works/featured-04-oldies.png"
+    image: "featured-04-oldies"
   },
   {
     title: "Relentless Japan",
     category: "Logo & Graphics",
-    image: "assets/works/gallery-01-relentless-japan.png"
+    image: "gallery-01-relentless-japan"
   },
   {
     title: "Keep On Cruisin",
     category: "Social Visuals",
-    image: "assets/works/gallery-02-keep-cruisin.png"
+    image: "gallery-02-keep-cruisin"
   },
   {
     title: "Street Study 01",
     category: "AI Visuals",
-    image: "assets/works/gallery-03.png"
+    image: "gallery-03"
   },
   {
     title: "Poster Study",
     category: "AI Visuals",
-    image: "assets/works/gallery-06.png"
+    image: "gallery-06"
   },
   {
     title: "Night Culture",
     category: "AI Visuals",
-    image: "assets/works/gallery-07.png"
+    image: "gallery-07"
   },
   {
     title: "Pinup Blue",
     category: "AI Visuals",
-    image: "assets/works/gallery-09-pinup-blue.png"
+    image: "gallery-09-pinup-blue"
   },
   {
     title: "Sacramento Mark",
     category: "Logo & Graphics",
-    image: "assets/works/gallery-10-sacramento.png"
+    image: "gallery-10-sacramento"
   },
   {
     title: "Sky Is The Limit",
     category: "Logo & Graphics",
-    image: "assets/works/gallery-14-sky-limit.png"
+    image: "gallery-14-sky-limit"
   },
   {
     title: "Mi Familia Sticker",
     category: "Logo & Graphics",
-    image: "assets/works/gallery-15-mi-familia-sticker.jpg"
+    image: "gallery-15-mi-familia-sticker"
   },
   {
     title: "Kawasaki Paint Set",
     category: "Paint Works",
-    image: "assets/works/analog-06-kawasaki.jpg"
+    image: "analog-06-kawasaki"
   },
   {
     title: "Metalflake Skate Deck",
     category: "Paint Works",
-    image: "assets/works/analog-07-skate-deck.png"
+    image: "analog-07-skate-deck"
   },
   {
     title: "Green Panel Lettering",
     category: "Paint Works",
-    image: "assets/works/analog-08-green-panel.jpg"
+    image: "analog-08-green-panel"
   },
   {
     title: "Lowrider Bike Setup",
     category: "Paint Works",
-    image: "assets/works/analog-09-bike-impala.jpg"
+    image: "analog-09-bike-impala"
   },
   {
     title: "Blue Fire Paint",
     category: "Paint Works",
-    image: "assets/works/analog-10-blue-fire.jpg"
+    image: "analog-10-blue-fire"
   },
   {
     title: "Impala Paint Work",
     category: "Paint Works",
-    image: "assets/works/analog-11-impala-paint.jpg"
+    image: "analog-11-impala-paint"
   },
   {
     title: "Painted Decks",
     category: "Paint Works",
-    image: "assets/works/analog-12-painted-decks.png"
+    image: "analog-12-painted-decks"
   },
   {
     title: "Blue Custom Paint",
     category: "Paint Works",
-    image: "assets/works/analog-13-blue-custom-paint.png"
+    image: "analog-13-blue-custom-paint"
   }
 ];
 
 const heroVideos = [
-  "assets/hero-videos/hero-01.mp4",
-  "assets/hero-videos/hero-03.mp4",
-  "assets/hero-videos/hero-04.mp4",
-  "assets/hero-videos/hero-05.mp4",
-  "assets/hero-videos/hero-07.mp4"
+  "assets/web/videos/hero-01.mp4",
+  "assets/web/videos/hero-03.mp4",
+  "assets/web/videos/hero-04.mp4",
+  "assets/web/videos/hero-05.mp4",
+  "assets/web/videos/hero-07.mp4"
 ];
 
 const workGroups = {
   featured: featuredWorks,
   gallery: galleryWorks
 };
+
+// Originals stay in assets/works; the page serves the lighter copies in assets/web/works.
+function getWorkImage(work, size) {
+  return `assets/web/works/${work.image}-${size}.webp`;
+}
 
 const mobileFeaturedLimit = featuredWorks.length;
 const mobileQuery = window.matchMedia("(max-width: 620px)");
@@ -285,7 +290,7 @@ function renderWorkCard(work, index, section) {
   return `
     <article class="${section.itemClass}">
       <button class="${section.visualClass} lightbox-trigger" type="button" data-lightbox-group="${section.group}" data-lightbox-index="${index}" aria-label="View ${work.title}">
-        <img src="${work.image}" alt="${work.title}">
+        <img src="${getWorkImage(work, "sm")}" alt="${work.title}" loading="lazy" decoding="async">
       </button>
       ${section.renderBody(work)}
     </article>
@@ -326,7 +331,7 @@ function setupLightbox() {
       return;
     }
 
-    image.src = work.image;
+    image.src = getWorkImage(work, "lg");
     image.alt = work.title;
     title.textContent = work.title;
     category.textContent = work.category;
@@ -351,36 +356,64 @@ function setupHeroVideoLoop() {
   }
 
   let activeIndex = 0;
-  let videoIndex = 0;
+  let queuedVideoIndex = 0;
+  let failedInARow = 0;
 
   players.forEach((player) => {
     player.muted = true;
     player.playsInline = true;
     player.addEventListener("ended", playNextHeroVideo);
-    player.addEventListener("error", playNextHeroVideo);
+    player.addEventListener("error", handleHeroVideoError);
+    player.addEventListener("playing", queueNextHeroVideo);
   });
 
   setHeroVideo(players[0], heroVideos[0]);
-  setHeroVideo(players[1], heroVideos[1 % heroVideos.length]);
   players[0].classList.add("is-active");
   players[0].play().catch(() => {});
 
+  // Fetch the next clip only once the current one is playing.
+  function queueNextHeroVideo(event) {
+    if (event.target !== players[activeIndex]) {
+      return;
+    }
+
+    failedInARow = 0;
+
+    const idle = players[1 - activeIndex];
+    const nextVideo = heroVideos[(queuedVideoIndex + 1) % heroVideos.length];
+
+    if (idle.getAttribute("src") !== nextVideo) {
+      setHeroVideo(idle, nextVideo);
+    }
+  }
+
   function playNextHeroVideo() {
     const current = players[activeIndex];
-    const nextIndex = activeIndex === 0 ? 1 : 0;
-    const next = players[nextIndex];
+    const next = players[1 - activeIndex];
 
-    videoIndex = (videoIndex + 1) % heroVideos.length;
-    const nextVideo = heroVideos[videoIndex];
+    queuedVideoIndex = (queuedVideoIndex + 1) % heroVideos.length;
 
-    setHeroVideo(next, nextVideo);
-    next.currentTime = 0;
-    next.load();
+    if (next.getAttribute("src") !== heroVideos[queuedVideoIndex] || next.error) {
+      setHeroVideo(next, heroVideos[queuedVideoIndex]);
+    }
+
+    activeIndex = 1 - activeIndex;
     next.play().catch(() => {});
     next.classList.add("is-active");
     current.classList.remove("is-active");
+  }
 
-    activeIndex = nextIndex;
+  function handleHeroVideoError(event) {
+    // A clip that fails while queued is retried when its turn comes.
+    if (event.target !== players[activeIndex]) {
+      return;
+    }
+
+    failedInARow += 1;
+
+    if (failedInARow < heroVideos.length) {
+      playNextHeroVideo();
+    }
   }
 
   function setHeroVideo(player, videoPath) {

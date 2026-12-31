@@ -722,7 +722,7 @@ h3 {
   aspect-ratio: 1402 / 1122;
   background:
     linear-gradient(90deg, rgba(3, 4, 8, 0.12), rgba(3, 4, 8, 0.56)),
-    url("assets/works/about-kaoru-visual.png") center / cover;
+    url("assets/web/works/about-kaoru-visual-sm.webp") center / cover;
   opacity: 0.68;
   filter: saturate(1) contrast(1.04) brightness(1);
   transform: translateY(-50%);
